@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM Squared Mail - Revolutionizing Communication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            position: relative;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(0,0,0,0.95);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 5px #00d4ff); }
+            to { filter: drop-shadow(0 0 20px #ff00ff); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Page Container */
+        .page-container {
+            min-height: 100vh;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        /* PAGE 1 - EXTREME LOGIN PAGE */
+        #page1 {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 80%, #00d4ff33 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #ff00ff33 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, #00ff8833 0%, transparent 50%);
+        }
+
+        /* Extreme Animations Background */
+        .login-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .matrix-rain {
+            position: absolute;
+            font-size: 20px;
+            font-family: monospace;
+            color: #00ff88;
+            opacity: 0.3;
+            animation: matrix 20s linear infinite;
+        }
+
+        @keyframes matrix {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff, #00ff88);
+            animation: orbit 15s linear infinite;
+        }
+
+        .floating-orb:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 20s;
+        }
+
+        .floating-orb:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+
+        .floating-orb:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-duration: 18s;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(150px) rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) translateX(150px) rotate(-360deg) scale(1.2); }
+        }
+
+        .glitch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,255,136,0.03) 2px, rgba(0,255,136,0.03) 4px);
+            pointer-events: none;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        /* Login Form */
+        .login-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+            animation: floatLogin 6s ease-in-out infinite;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        @keyframes floatLogin {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(2deg); }
+        }
+
+        .login-container h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0,212,255,0.5);
+            transform: scale(1.02);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 15px 35px rgba(255,0,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255,0,255,0.6);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* PAGE 2 - Home & Founders */
+        #page2 {
+            display: none;
+            padding-top: 100px;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff0080"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)" opacity="0.3"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23a)" opacity="0.4"><animate attributeName="r" values="80;120;80" dur="3s" repeatCount="indefinite" begin="0.5s"/></circle></svg>') no-repeat center/cover;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Founders Section */
+        .founders {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5em;
+            margin-bottom: 80px;
+            background: linear-gradient(45deg, #ffff00, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .founder-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .founder-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            object-fit: cover;
+            border: 5px solid transparent;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff, #00ff88) border-box;
+        }
+
+        .founder-name {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .founder-role {
+            font-size: 1.3em;
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+
+        /* PAGE 3 - Features */
+        #page3 {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .features-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .feature-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-image {
+            transform: scale(1.1) rotate(5deg);
+            border-color: #00d4ff;
+        }
+
+        .feature-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        /* Page 2 Media & Contact */
+        .youtube-section, .tech-gallery, .contact {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Arrow Navigation */
+        .arrow-nav {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .arrow-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .arrow-btn.next::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 12px solid #00ff88;
+            transform: translate(-50%, -40%) rotate(180deg);
+        }
+
+        .arrow-btn.prev::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid #ff00ff;
+            border-top: none;
+            transform: translate(-50%, -60%);
+        }
+
+        .arrow-btn:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .login-container h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        /* Page transition */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            opacity: 0;
+            z-index: 999;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .page-transition.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <div class="logo">SM² Mail</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage(1)">Login</a></li>
+                <li><a onclick="showPage(2)">Home</a></li>
+                <li><a onclick="showPage(3)">Features</a></li>
+                <li><a onclick="showPage(4)">Media</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container" id="pageContainer">
+        <!-- PAGE 1: EXTREME LOGIN -->
+        <div id="page1">
+            <div class="login-bg">
+                <div class="glitch"></div>
+                <div class="floating-orb"></div>
+                <div class="floating-orb"></div>
+                <div class="floating-orb"></div>
+            </div>
+            <div class="login-container">
+                <h1>SM² Mail</h1>
+                <form>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn" onclick="showPage(2); return false;">Enter Satellite Network</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Home & Founders -->
+        <div id="page2">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>SM² Mail</h1>
+                    <p>Satellite-powered email that works anywhere, anytime.<br>No internet required. Global connectivity redefined.</p>
+                </div>
+            </section>
+            <section class="founders">
+                <h2 class="section-title">Our Visionaries</h2>
+                <div class="founders-grid">
+                    <div class="founder-card">
+                        <img src="soham.jpg" alt="Soham Misra" class="founder-photo">
+                        <h3 class="founder-name">Soham Misra</h3>
+                        <p class="founder-role">CEO & CTO</p>
+                        <p>Technology visionary driving satellite communication innovation.</p>
+                    </div>
+                    <div class="founder-card">
+                        <img src="swastik.jpg" alt="Swastik Mandol" class="founder-photo">
+                        <h3 class="founder-name">Swastik Mandol</h3>
+                        <p class="founder-role">CEO & CMO</p>
+                        <p>Marketing strategist revolutionizing global communication.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 3: Features -->
+        <div id="page3">
+            <div class="features-section">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 80px;">Revolutionary Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-image" style="background-image: url('satellite.jpg');"></div>
+                        <h3 class="feature-title">Satellite Delivery</h3>
+                        <p>Direct satellite transmission - no internet needed. Works in remote areas.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-image" style="background-image: url('offline.jpg');"></div>
+                        <h3 class="feature-title">Offline Mail</h3>
+                        <p>Send & receive emails completely offline. Queue and sync automatically.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-image" style="background-image: url('global.jpg');"></div>
+                        <h3 class="feature-title">Global Coverage</h3>
+                        <p>100% worldwide coverage through satellite constellation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-image" style="background-image: url('secure.jpg');"></div>
+                        <h3 class="feature-title">End-to-End Encryption</h3>
+                        <p>Military-grade encryption for ultimate security.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: Media & Contact -->
+        <div id="page4">
+            <section class="youtube-section" style="padding: 100px 20px 80px;">
+                <h2 class="section-title">Watch Our Journey</h2>
+                <a href="https://youtube.com/@smsquaredmail" target="_blank" class="youtube-link" style="display: inline-block; padding: 25px 50px; background: linear-gradient(45deg, #ff0000, #ff6600); color: white; text-decoration: none; border-radius: 50px; font-size: 1.5em; font-weight: bold; margin: 40px 0; box-shadow: 0 15px 35px rgba(255,0,0,0.4);">
+                    📺 Visit SM² Mail YouTube Channel
+                </a>
+            </section>
+            <section class="contact" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 80px 20px;">
+                <h2 style="font-size: 3em; margin-bottom: 30px; background: linear-gradient(45deg, #00ff88, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Get In Touch</h2>
+                <a href="mailto:smsquaredmail@gmail.com" class="email-link" style="display: inline-block; padding: 20px 50px; background: linear-gradient(45deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 50px; font-size: 1.4em; font-weight: bold; box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);">
+                    📧 Email Our Team<br><small>smsquaredmail@gmail.com</small>
+                </a>
+            </section>
+        </div>
+    </div>
+
+    <!-- ARROW NAVIGATION (3 arrows now) -->
+    <div class="arrow-nav">
+        <button class="arrow-btn prev" onclick="showPage(2)" title="Home">↑</button>
+        <button class="arrow-btn" onclick="showPage(3)" title="Features">↗</button>
+        <button class="arrow-btn next" onclick="showPage(4)" title="Media">↓</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+
+        function showPage(pageNum) {
+            const transition = document.getElementById('pageTransition');
+            const pages = ['page1', 'page2', 'page3', 'page4'];
+            
+            transition.classList.add('active');
+            
+            setTimeout(() => {
+                pages.forEach((pageId, index) => {
+                    document.getElementById(pageId).style.display = index + 1 === pageNum ? 'block' : 'none';
+                });
+                window.scrollTo(0, 0);
+                currentPage = pageNum;
+                transition.classList.remove('active');
+            }, 400);
+        }
+
+        // Matrix rain effect
+        function createMatrixRain() {
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const rain = document.createElement('div');
+                    rain.className = 'matrix-rain';
+                    rain.textContent = Math.random().toString(36).substring(7);
+                    rain.style.left = Math.random() * 100 + '%';
+                    rain.style.animationDuration = (Math.random() * 5 + 15) + 's';
+                    rain.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                    document.querySelector('.login-bg').appendChild(rain);
+                    
+                    setTimeout(() => rain.remove(), 20000);
+                }, i * 100);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        // Initialize
+        createMatrixRain();
+        setInterval(createMatrixRain, 5000);
+
+        // Login form enter key
+        document.querySelector('.login-container form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showPage(2);
+        });
+    </script>
+</body>
+</html>
